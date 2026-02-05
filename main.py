@@ -12,16 +12,29 @@ def encontrar_bloco(page):
 
 def calcular(page, op):
     
-
-    
-    if op == "R" and ssd.get(int(page)) == False: 
+    if op == "R" and ssd.get(page) == False: 
         return read_time
     
-    if op == "W" and ssd.get(int(page)) == False:
+    if op == "W" and ssd.get(page) == False:
         ssd[page] = True
         return write_time + read_time
     
+    if (op == "W" and ssd.get(page) == True):
+        n_bloco = encontrar_bloco(page)
+        end_inicial_bloco = n_bloco * tam_bloco
+        
+        for i in range(end_inicial_bloco, end_inicial_bloco + tam_bloco):
+            ssd[end_inicial_bloco] = False
 
+        ssd[page] = True
+        
+        return read_time + erase_time + write_time
+
+
+print(ssd)
+    
+    
+    
         
         
         
@@ -37,7 +50,7 @@ try:
     with open(file_path, 'r', encoding='utf-8') as file:
         for line in file:
             content = line.split(",")
-            page = content[0]
+            page = int(content[0])
             op = content[1][0]
             
             tempo = calcular(page, op)
