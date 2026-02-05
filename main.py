@@ -1,49 +1,22 @@
 
+tempo = 0
 
-# tam_bloco = 4
-# tam_pagina = 8
-
-# bits_pagina_vazia = "1" * tam_pagina
-# pagina_vazia = []
-# pagina_vazia.append(bits_pagina_vazia)
-
-# bloco = []
-# bloco.append(pagina_vazia * 4)
-
-# quantidade_de_blocos_em_uma_pagina = 64
-
-
-
-# ssd = []
-
-# ssd.append(bloco * quantidade_de_blocos_em_uma_pagina)
-
-# print(pagina_vazia)
-# print(bloco)
-# print(ssd)
-
+ssd = {i: False for i in range(0, 1024)}
 tam_bloco = 4
-tam_pagina = 8
-tam_ssd = 64
 
+file_path = 'ssd.txt'
 
-ssd = []
-bloco = []
-pagina = []
-
-
-pagina_vazia = "1"
-
-
-print(pagina_vazia)
-
-bloco_vazio = []
-for i in range(tam_bloco):
-    bloco_vazio.append(pagina_vazia)
-
-print(bloco_vazio)
-
-for i in range(tam_ssd):
-    ssd.append(bloco_vazio)
+try:
+    with open(file_path, 'r', encoding='utf-8') as file:
+        for line in file:
+            content = line.split(",")
+            page = content[0]
+            op = content[1][0]
+            
+            print(page)
+            print(op)
+except Exception as e:
+    print(f"An error occurred: {e}")
     
-print(ssd)
+    
+
