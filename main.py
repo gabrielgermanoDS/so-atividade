@@ -1,8 +1,35 @@
 
-tempo = 0
+read_time = 10
+write_time = 100
+erase_time = 10000
 
-ssd = {i: False for i in range(0, 1024)}
+tam_ssd = 1024
+ssd = {i: False for i in range(0, tam_ssd)}
 tam_bloco = 4
+
+def encontrar_bloco(page):
+    return int(page / tam_bloco)
+
+def calcular(page, op):
+    
+
+    
+    if op == "R" and ssd.get(int(page)) == False: 
+        return read_time
+    
+    if op == "W" and ssd.get(int(page)) == False:
+        ssd[page] = True
+        return write_time + read_time
+    
+
+        
+        
+        
+
+    
+    
+
+
 
 file_path = 'ssd.txt'
 
@@ -13,10 +40,13 @@ try:
             page = content[0]
             op = content[1][0]
             
-            print(page)
-            print(op)
+            tempo = calcular(page, op)
+            
+            print(page, op, tempo)
 except Exception as e:
     print(f"An error occurred: {e}")
     
+
+
     
 
