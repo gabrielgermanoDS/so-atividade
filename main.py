@@ -17,7 +17,7 @@ def calcular(page, op):
     
     if op == "W" and ssd.get(page) == False:
         ssd[page] = True
-        return write_time + read_time
+        return write_time
     
     if (op == "W" and ssd.get(page) == True):
         n_bloco = encontrar_bloco(page)
