@@ -12,7 +12,7 @@ def encontrar_bloco(page):
 
 def calcular(page, op):
     
-    if op == "R" and ssd.get(page) == False: 
+    if op == "R": 
         return read_time
     
     if op == "W" and ssd.get(page) == False:
@@ -24,7 +24,7 @@ def calcular(page, op):
         end_inicial_bloco = n_bloco * tam_bloco
         
         for i in range(end_inicial_bloco, end_inicial_bloco + tam_bloco):
-            ssd[end_inicial_bloco] = False
+            ssd[i] = False
 
         ssd[page] = True
         
