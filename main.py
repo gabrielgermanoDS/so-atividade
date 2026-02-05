@@ -28,10 +28,8 @@ def calcular(page, op):
 
         ssd[page] = True
         
-        return read_time + erase_time + write_time
+        return erase_time + write_time + write_time
 
-
-print(ssd)
     
     
     
